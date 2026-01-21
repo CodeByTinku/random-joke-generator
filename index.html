@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Joke Generator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        body {
+            margin: 0;
+            overflow: hidden; /* Prevent scrollbars from Three.js canvas */
+            background-color: #1a202c; /* Fallback color */
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="text-white h-screen flex items-center justify-center font-sans antialiased">
+
+    <!-- Three.js Background Container -->
+    <div id="canvas-container"></div>
+
+    <!-- Main Card -->
+    <div class="glass p-8 rounded-2xl shadow-2xl max-w-md w-full mx-4 transform transition-all hover:scale-105 duration-300 relative z-10 flex flex-col items-center text-center">
+        <h1 class="text-3xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-teal-300 to-purple-400 drop-shadow-md">
+            Random Joke Generator
+        </h1>
+
+        <!-- Joke Display Area -->
+        <div id="joke-container" class="w-full bg-black/20 rounded-xl p-6 min-h-[150px] flex flex-col justify-center items-center mb-6 transition-opacity duration-500 opacity-100">
+            <p id="joke-setup" class="text-xl font-medium mb-4 text-gray-100">Click the button below to start laughing!</p>
+            <p id="joke-delivery" class="text-lg italic text-teal-300 font-semibold hidden"></p>
+            <div id="loader" class="hidden">
+                 <svg class="animate-spin h-8 w-8 text-teal-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Action Button -->
+        <button id="get-joke-btn" class="px-8 py-3 bg-gradient-to-r from-teal-500 to-blue-600 hover:from-teal-400 hover:to-blue-500 text-white font-bold rounded-full shadow-lg transform active:scale-95 transition-all duration-200 outline-none focus:ring-4 focus:ring-teal-500/30">
+            Get Joke
+        </button>
+    </div>
+
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
